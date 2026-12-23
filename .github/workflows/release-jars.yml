@@ -30,7 +30,15 @@ jobs:
       - name: Build
         run: |
           chmod +x gradlew
-          ./gradlew build -s
+          # Try up to 4 times, in case a download site is rate limiting
+          for attempt in 1 2 3 4; do
+            ./gradlew build && exit 0
+            if [ "$attempt" -lt 4 ]; then
+              echo "Attempt $attempt failed, waiting before trying again..."
+              sleep $((attempt * 60))
+            fi
+          done
+          exit 1
 
       - name: Create release
         env:
