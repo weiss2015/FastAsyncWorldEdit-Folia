@@ -12,7 +12,7 @@ plugins {
 
 apply(from = "gradle/translations.gradle.kts")
 
-val rootVersion: String = (extra.properties["rootVersion"] as? String) ?: "2.16.4"
+val rootVersion: String = (extra.properties["rootVersion"] as? String) ?: "2.17.1"
 val snapshot: String = (extra.properties["snapshot"] as? String) ?: "SNAPSHOT"
 var revision: String = (extra.properties["revision"] as? String) ?: ""
 var buildNumber: String = (extra.properties["buildNumber"] as? String) ?: ""
@@ -53,6 +53,7 @@ if (!project.hasProperty("gitCommitHash")) {
         "no.git.id"
     }
 }
+
 
 val totalReport = tasks.register<JacocoReport>("jacocoTotalReport") {
     description = "Generates a combined JaCoCo coverage report for all subprojects."
@@ -104,7 +105,7 @@ allprojects {
 }
 
 val supportedVersions: List<String> = listOf("1.21", "1.21.1", "1.21.4", "1.21.5",
-        "1.21.8", "1.21.10", "1.21.11", "26.1.2", "26.2", "26.3")
+        "1.21.8", "1.21.10", "1.21.11", "26.1.2", "26.2", "26.3", "26.4.1")
 
 tasks {
     supportedVersions.forEach {
